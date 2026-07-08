@@ -1,0 +1,134 @@
+Table Competition {
+  id int [pk]
+  name varchar [not null, unique]
+  category varchar
+}
+
+Table Championship {
+  id int [pk]
+  competitionId int [ref: > Competition.id, not null]
+  edition varchar [not null]
+  modality Modality [not null]
+  startDate date [not null]
+  endDate date [not null]
+}
+
+Table Team {
+  id int [pk]
+  name varchar [unique, not null]
+  teamType TeamType [not null]
+}
+
+Table Player {
+  id int [pk]
+  name varchar [not null]
+  nationality varchar
+  height int
+}
+
+Table AwardType {
+  id int [pk]
+  name varchar [unique, not null]
+}
+
+Table TeamParticipation {
+  id int [pk]
+  championshipId int [ref: > Championship.id, not null]
+  teamId int [ref: > Team.id, not null]
+
+  indexes {
+    (championshipId, teamId) [unique]
+  }
+}
+
+Table PlayerParticipation {
+  id int [pk]
+  playerId int [ref: > Player.id, not null]
+  teamId int [ref: > Team.id, not null]
+  championshipId int [ref: > Championship.id, not null]
+  position Position [not null]
+
+  indexes {
+    (playerId, teamId, championshipId) [unique]
+  }
+}
+
+Table Phase {
+  id int [pk]
+  championshipId int [ref: > Championship.id, not null]
+  name varchar [not null]
+  phaseOrder int [not null]
+
+  indexes {
+    (championshipId, phaseOrder) [unique]
+  }
+}
+
+Table Match {
+  id int [pk]
+  phaseId int [ref: > Phase.id, not null]
+  teamAId int [ref: > Team.id, not null]
+  teamBId int [ref: > Team.id, not null]
+  matchDate timestamp [not null]
+}
+
+Table Set {
+  id int [pk]
+  matchId int [ref: > Match.id, not null]
+  number int [not null]
+
+  indexes {
+    (matchId, number) [unique]
+  }
+}
+
+Table SetScore {
+  id int [pk]
+  setId int [ref: > Set.id, not null]
+  teamId int [ref: > Team.id, not null]
+  points int [not null]
+
+  indexes {
+    (setId, teamId) [unique]
+  }
+}
+
+Table PlayerMatchStatistic {
+  id int [pk]
+  playerId int [ref: > Player.id, not null]
+  matchId int [ref: > Match.id, not null]
+  points int [not null]
+  attackPoints int [not null]
+  blockPoints int [not null]
+  acePoints int [not null]
+
+  indexes {
+    (playerId, matchId) [unique]
+  }
+}
+
+Table Award {
+  id int [pk]
+  awardTypeId int [ref: > AwardType.id, not null]
+  playerId int [ref: > Player.id, not null]
+  matchId int [ref: > Match.id]
+  championshipId int [ref: > Championship.id]
+}
+
+Enum Modality {
+  MEN
+  WOMEN
+}
+
+Enum TeamType {
+  CLUB
+  NATIONAL_TEAM
+}
+
+Enum Position {
+  SETTER
+  OPPOSITE
+  OUTSIDE_HITTER
+  MIDDLE_BLOCKER
+  LIBERO
+}

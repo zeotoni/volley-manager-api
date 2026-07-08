@@ -39,6 +39,17 @@ Rather than being just another CRUD application, this project is being developed
 - Mockito
 - Docker *(planned)*
 
+## Database Model
+
+The database model was designed using DBML and documented through an Entity Relationship Diagram (ERD).
+
+### ERD
+
+![Database ERD](docs/database/volley-manager-erd.png)
+
+### Schema
+
+[View DBML Schema](docs/database/volley-manager-schema.dbml)
 ## Learning Goals
 
 This project is also a study project focused on understanding backend development concepts in depth, including:
